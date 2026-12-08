@@ -26,14 +26,18 @@
 }
 
 \value{
-  A matrix with columns containing the estimates, estimated standard errors, values of t-statistics and p-values for the null hypothesis that 
-  the ratio equals 1 or that the difference equals 0 (depending on the \code{operator} argument). 
+  A matrix with columns containing the estimates, estimated standard errors, values of t-statistics and p-values for 
+  the null hypothesis that the ratio equals 1 or that the difference equals 0 (depending on the \code{operator} argument). 
 }
 
 \details{
-  The function compares actual parameter estimates, and therefore the results depend on the parameterisation used. Probably it is most useful
-  in combination with the argument \code{collapse} in \code{\link{drm}} for specifying parameter constraints in models, either through 
-  data frames or lists with formulas without intercept (-1). 
+  The function compares actual parameter estimates, and therefore the results depend on the parameterisation used. 
+  Probably it is most useful in combination with the argument \code{collapse} in \code{\link{drm}} for specifying 
+  parameter constraints in models, either through data frames or lists with formulas without intercept (-1). 
+
+  In case of continuous dose-response data, confidence intervals and p-values are calculated using the delta method 
+  and the t-distribution with degrees of freedom of the model fit. In case of binomial and count data, the delta method is used
+  with the standard normal distribution.
 }
 
 \author{Christian Ritz}
@@ -41,8 +45,8 @@
 \examples{
 
 # Fitting a model with names assigned to the parameters!
-spinach.m1 <- drm(SLOPE~DOSE, CURVE, data = spinach,
-fct = LL.4(names = c("b", "lower", "upper", "ed50")))
+spinach.m1 <- drm(SLOPE ~ DOSE, CURVE, data = spinach,
+                  fct = LL.4(names = c("b", "lower", "upper", "ed50")))
 
 ## Calculating ratios of parameter estimates for the parameter named "ed50"
 compParm(spinach.m1, "ed50")      

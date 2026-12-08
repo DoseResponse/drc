@@ -1,3 +1,13 @@
+# drc 4.1-0
+
+* 2026-12-08: In drm.Rd: Explanation updated. 
+
+* 2026-12-08: In EDcomp.R: Code improved. Argument "od" omitted. In EDcomp.Rd: Typos fixed. More explanation added about
+distributions used.
+
+* 2026-12-08: compParm.Rd: More explanation added about distributions used.
+
+
 # drc 4.0-3
 
 * 2026-10-28: Unused aliases deleted for the model functions CRS4/5abc. Improved explanation in LL.2.Rd and S.alba.Rd. Code cleaned up in llogistic.R

@@ -23,8 +23,8 @@
   
   \item{curveid}{a numeric vector or factor containing the grouping of the data.}
   
-  \item{pmodels}{a data frame with a many columns as there are parameters in the non-linear function. 
-  Or a list containing a formula for each parameter in the nonlinear function.}
+  \item{pmodels}{a data frame with a many columns as there are parameters in the specified model function. 
+  Or a list containing a formula for each parameter in the model function (see also Details below).}
   
   \item{weights}{
     a numeric vector containing weights. For continuous/quantitative responses, inverse weights are multiplied inside the squared errors; this means that weights should have the same unit as the response 
@@ -85,20 +85,25 @@
 
 \details{
   
-  This function relies on the general optimiser function \code{\link{optim}} for the minimisation of negative log likelihood function. For a continuous response this reduces to least squares estimation, which is carried out by minimising the following sums of squares
+  This function relies on the general optimiser function \code{\link{optim}} for the minimisation of negative log likelihood 
+  function. For a continuous response this reduces to least squares estimation, which is carried out by minimising the 
+  following sums of squares:
   
   \deqn{\sum_{i=1}^N [(y_i-f_i) / w_i]^2}
   
-  where \eqn{y_i}, \eqn{f_i}, and \eqn{w_i} correspond to the observed response value, expected mean value, and the weight, respectively, for the ith observation (from 1 to \eqn{N}).
+  where \eqn{y_i}, \eqn{f_i}, and \eqn{w_i} correspond to the observed response value, expected mean value, and the 
+  weight, respectively, for the ith observation (from 1 to \eqn{N}).
   
-  Response values are assumed to be mutually independent unless the argument \code{varcov} is specified (in which case the correlation structure is assumed to be completely known). 
+  Response values are assumed to be mutually independent unless the argument \code{varcov} is specified (in which case 
+  the correlation structure is assumed to be completely known). 
 
   For robust estimation MAD (median absolute deviance) is used to estimate the residual variance.  
   
   Setting \code{lowerl} and/or \code{upperl} automatically invokes constrained optimisation.
   
-  The columns of a data frame argument to \code{pmodels} are automatically converted into factors. 
-  This does not happen if a list is specified.   
+  If a data frame is provided as argument to \code{pmodels} the columns in the data frame are automatically converted 
+  into factors. This does not happen if a list of formulas is specified. Moreover, if a list with formulas is specified 
+  the formulas should be without intercepts (-1 should be included in each formula). 
 
   Control arguments may be specified using the function \code{\link{drmc}}.
 }

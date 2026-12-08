@@ -1,9 +1,9 @@
-"EDcomp" <-
-function(object, percVec, percMat = NULL, compMatch = NULL, od = FALSE, vcov. = vcov, reverse = FALSE, 
-interval = c("none", "delta", "fieller", "fls"), level = ifelse(!(interval == "none"), 0.95, NULL), 
-reference = c("control", "upper"), type = c("relative", "absolute"),
-display = TRUE, pool = TRUE, logBase = NULL, multcomp = FALSE, ...)
-{
+"EDcomp" <- function(
+    object, percVec, percMat = NULL, compMatch = NULL, vcov. = vcov, reverse = FALSE, 
+    interval = c("none", "delta", "fieller", "fls"), level = ifelse(!(interval == "none"), 0.95, NULL), 
+    reference = c("control", "upper"), type = c("relative", "absolute"),
+    display = TRUE, pool = TRUE, logBase = NULL, multcomp = FALSE, ...) {
+
      ## Matching the argument 'method'
      interval <- match.arg(interval)
      reference <- match.arg(reference)
@@ -47,7 +47,8 @@ display = TRUE, pool = TRUE, logBase = NULL, multcomp = FALSE, ...)
     strParm0 <- curveNames[curveOrder]
     indexMat <- indexMat[, curveOrder, drop = FALSE]
     lenEB <- ncol(indexMat) 
-    sifct <- createsifct(object$"fct"$"edfct", logBase, identical(interval, "fls"), indexMat, length(coef(object)))    
+    sifct <- createsifct(object$"fct"$"edfct", logBase, 
+    identical(interval, "fls"), indexMat, length(coef(object)))    
     
     parmMat <- parmMat[, curveOrder, drop = FALSE]
     
@@ -86,11 +87,9 @@ display = TRUE, pool = TRUE, logBase = NULL, multcomp = FALSE, ...)
         percMat <- percMat[, 2:1, drop = FALSE]
 #        strParm <- rev(strParm)
     }
-#    print(strParm)
-#    print(pairsMat)
 
-    appFct1 <- function(percVal)
-    {
+    appFct1 <- function(percVal) {
+
         apply(pairsMat, 1, siInner, pVec = percVec[percVal], compMatch = compMatch, object = object, indexMat = indexMat, parmMat = parmMat, 
         varMat = varMat, level = level, reference = reference, type = type, sifct = sifct, interval = interval, degfree = degfree, logBase = logBase)
     }
@@ -389,26 +388,16 @@ createsifct <- function(edfct, logBase = NULL, fls = FALSE, indexMat, lenCoef)
                 "sifct" <- function(parm1, parm2, pair, jInd, kInd, reference, type, ...)
                 ## ind1, ind2, cmonInd1, cmonInd2 not used
                 {
-#                    print(parm1)
-#                    print(parm2)
-#                    print(indexMat)
 
                     ED1 <- edfct(parm1, pair[1], reference = reference, type = type, ...)
                     ED1v <- ED1[[1]]
                     ED1d <- rep(0, lenCoef)
-#                    print(indexMat[, jInd])
-#                    print(ED1[[2]])
                     ED1d[indexMat[, jInd]] <- ED1[[2]]        
-#                    print(ED1v)
-#                    print(ED1d)
         
                     ED2 <- edfct(parm2, pair[2], reference = reference, type = type, ...)
                     ED2v <- ED2[[1]]
                     ED2d <- rep(0, lenCoef)
                     ED2d[indexMat[, kInd]] <- ED2[[2]]        
-#                    print(ED2v)
-#                    print(ED2d)
-
         
                     SIpair <- ED1v / ED2v  # calculating the SI value        
                     SIder <- (ED1d - SIpair * ED2d) / ED2v  # calculating the derivative of SI

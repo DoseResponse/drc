@@ -11,7 +11,7 @@
 }
 
 \usage{
-  EDcomp(object, percVec, percMat = NULL, compMatch = NULL, od = FALSE, vcov. = vcov, 
+  EDcomp(object, percVec, percMat = NULL, compMatch = NULL, vcov. = vcov, 
   reverse = FALSE, 
   interval = c("none", "delta", "fieller", "fls"), 
   level = ifelse(!(interval == "none"), 0.95, NULL),
@@ -31,8 +31,6 @@
   \item{percMat}{a matrix with 2 columns providing the pairs of indices \code{percVec} to be compared. 
   By default all pairs are compared.}
   \item{compMatch}{an optional character vector of names of assays to be compared. If not specified all comparisons are supplied.}
-  \item{od}{logical. If TRUE adjustment for over-dispersion is used. This argument only makes a difference for
-  binomial data.}
   \item{vcov.}{function providing the variance-covariance matrix. \code{\link{vcov}} is the default, 
   but \code{sandwich} is also an option (for obtaining robust standard errors).}
   \item{reverse}{logical. If TRUE the order of comparison of two curves is reversed.}
@@ -52,7 +50,7 @@
   \item{multcomp}{logical to switch on output for use with the package multcomp (which needs to be activated first). Default is FALSE (corresponding to the original output).}  
   \item{...}{In \code{SI}: additional arguments to the function doing the calculations. 
   For instance the upper limit for the bisection method 
-  needs to be larger than the ED values used in the required relative pontency.
+  needs to be larger than the ED values used in the required relative potency.
   In \code{relpot}: additional graphical parameters.}  
   \item{plotit}{logical. If TRUE the relative potencies are plotted as a function of the response level.}    
   \item{scale}{character string indicating the scale to be used on the x axis: original or percent response level
@@ -60,17 +58,20 @@
 }
 
 \details{
-  The function \code{relpot} is a convenience function, which is useful for assessing how the relative potency
-  changes as a function of the response level (e.g., for plotting as outlined by Ritz \emph{et al} (2006)).
+  In case of continuous dose-response data, confidence intervals and p-values are calculated using the delta method 
+  and the t-distribution with degrees of freedom of the model fit. In case of binomial and count data, the delta method is used
+  with the standard normal distribution.
   
+  For objects of class 'braincousens' or 'mlogistic', the additional arguments 'upper' and 'interval' may be specified. 
+  The 'upper' argument specifies the upper limit of the bisection method and it needs to be larger than the EDx level 
+  to be calculated. The default limit is 1000. The 'interval' argument should specify a rough interval in which the dose
+  yielding the maximum hormetical response lies. The default interval is 'c(0.001, 1000)'. Note that the lower limit 
+  should not be set to 0 (use something like 1e-3, 1e-6, ...).
+
   Fieller's theorem is incorporated using the formulas provided by Kotz and Johnson (1983) and Finney (1978).
 
-  For objects of class 'braincousens' or 'mlogistic' the additional argument may be the 'upper' argument
-  or the 'interval' argument. The 'upper' argument specifies the upper limit of the bisection method. 
-  The upper limits needs to be larger than the EDx level to be calculated. The default limit is 1000.
-  The 'interval' argument should specify a rough interval in which the dose
-  yielding the maximum hormetical response lies. The default interval is 'c(0.001, 1000)'. 
-  Notice that the lower limit should not be set to 0 (use something like 1e-3, 1e-6, ...).
+  The function \code{relpot} is a convenience function, which is useful for assessing how the relative potency
+  changes as a function of the response level (e.g., for plotting as outlined by Ritz \emph{et al} (2006)).
 }
 
 \value{  
